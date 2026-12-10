@@ -1,0 +1,8 @@
+{
+ "image": "R23_EXP-NOV-03_p7.png",
+ "sha256": "01bf1aed96b5cb635836866644aad283d0a47f337564d48afb95257710081613",
+ "issuer": "kestrel-intake-scanner-03",
+ "created": "2026-11-09T18:19:00+05:30",
+ "model": "scan-pipeline v2.4",
+ "signature": "0ae85b14dbf7c2a59924ba2badaee33da25a3f0d60589c5020b146548973f670"
+}
