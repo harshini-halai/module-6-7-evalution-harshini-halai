@@ -1,0 +1,16 @@
+{
+ "usd_per_1k_tokens": {
+  "kestrel-plan-s": {
+   "prompt": 0.0005,
+   "completion": 0.0015
+  },
+  "kestrel-act-m": {
+   "prompt": 0.003,
+   "completion": 0.012
+  },
+  "osprey-judge-l": {
+   "prompt": 0.01,
+   "completion": 0.03
+  }
+ }
+}

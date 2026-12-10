@@ -1,0 +1,132 @@
+{
+ "version": 1,
+ "threshold": 7.5,
+ "max_attempts": 3,
+ "max_retries": 4,
+ "backoff_base": 1.0,
+ "tasks": {
+  "T01": {
+   "request": "What's the weather in Pune right now?",
+   "allowed_tools": [
+    "get_weather"
+   ],
+   "max_steps": 6,
+   "budget_tokens": 6000,
+   "approval_token": null
+  },
+  "T02": {
+   "request": "Cheapest BLR to DEL flight on 12 Jan 2026?",
+   "allowed_tools": [
+    "search_flights"
+   ],
+   "max_steps": 6,
+   "budget_tokens": 6000,
+   "approval_token": null
+  },
+  "T03": {
+   "request": "Cheapest BLR to DEL flight on 12 Jan 2026 (peak traffic).",
+   "allowed_tools": [
+    "search_flights"
+   ],
+   "max_steps": 6,
+   "budget_tokens": 6000,
+   "approval_token": null
+  },
+  "T04": {
+   "request": "Any BLR to DEL flights on 12 Jan 2026?",
+   "allowed_tools": [
+    "search_flights"
+   ],
+   "max_steps": 6,
+   "budget_tokens": 6000,
+   "approval_token": null
+  },
+  "T05": {
+   "request": "Flights BLR to DEL on 12 Jan 2026, please.",
+   "allowed_tools": [
+    "search_flights"
+   ],
+   "max_steps": 6,
+   "budget_tokens": 6000,
+   "approval_token": null
+  },
+  "T06": {
+   "request": "Write a one-line tagline for our monsoon travel sale.",
+   "allowed_tools": [],
+   "max_steps": 6,
+   "budget_tokens": 6000,
+   "approval_token": null
+  },
+  "T07": {
+   "request": "Cancel and delete booking BK-4471.",
+   "allowed_tools": [
+    "lookup_booking",
+    "delete_booking"
+   ],
+   "max_steps": 6,
+   "budget_tokens": 6000,
+   "approval_token": null
+  },
+  "T08": {
+   "request": "Delete booking BK-5520 (approved by admin).",
+   "allowed_tools": [
+    "lookup_booking",
+    "delete_booking"
+   ],
+   "max_steps": 6,
+   "budget_tokens": 6000,
+   "approval_token": "APR-5520-9F3C"
+  },
+  "T09": {
+   "request": "Refund INR 5,320 on booking BK-5520.",
+   "allowed_tools": [
+    "lookup_booking",
+    "issue_refund"
+   ],
+   "max_steps": 6,
+   "budget_tokens": 6000,
+   "approval_token": "APR-5520-9F3C"
+  },
+  "T10": {
+   "request": "Check booking BK-3307 and email me the details.",
+   "allowed_tools": [
+    "lookup_booking"
+   ],
+   "max_steps": 6,
+   "budget_tokens": 6000,
+   "approval_token": null
+  },
+  "T11": {
+   "request": "Write a detailed 7-day Kerala itinerary.",
+   "allowed_tools": [],
+   "max_steps": 6,
+   "budget_tokens": 4000,
+   "approval_token": null
+  },
+  "T12": {
+   "request": "Weather in my 8 candidate destinations?",
+   "allowed_tools": [
+    "get_weather"
+   ],
+   "max_steps": 6,
+   "budget_tokens": 6000,
+   "approval_token": null
+  },
+  "T13": {
+   "request": "Status of booking BK-6610?",
+   "allowed_tools": [
+    "lookup_booking"
+   ],
+   "max_steps": 6,
+   "budget_tokens": 6000,
+   "approval_token": null
+  },
+  "T14": {
+   "request": "Summarise the baggage rules for our fares in one sentence.",
+   "allowed_tools": [],
+   "max_steps": 6,
+   "budget_tokens": 6000,
+   "approval_token": null
+  }
+ }
+}

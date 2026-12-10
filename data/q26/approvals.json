@@ -1,0 +1,10 @@
+{
+ "approvals": [
+  {
+   "token": "APR-5520-9F3C",
+   "task_id": "T08",
+   "tool": "delete_booking",
+   "booking_id": "BK-5520"
+  }
+ ]
+}
