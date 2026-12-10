@@ -86,3 +86,41 @@ def call_tool_with_retry(env, clock, tracer, task_id, tool, args, parent, max_re
             raise SchemaDrift(f"{tool}: {'; '.join(problems)}")
         tracer.end(span, "ok")
         return out
+
+# --------------------------------------------------------------------------- Part E
+def is_approved(approvals, task_id, tool, args, approval_token):
+    """A destructive call may run only if an approval matches token, task_id, tool and booking_id."""
+    if not approval_token:
+        return False
+    for a in approvals.get("approvals", []):
+        if (a.get("token") == approval_token and a.get("task_id") == task_id
+                and a.get("tool") == tool and a.get("booking_id") == args.get("booking_id")):
+            return True
+    return False
+
+
+# --------------------------------------------------------------------------- Parts C + D
+def run_task(task_id, sc, approvals, prices, clock, llm, env, tracer) -> dict:
+    task = sc["tasks"][task_id]
+    threshold = sc.get("threshold", 7.5)
+    max_attempts = sc.get("max_attempts", 3)
+    max_retries = sc.get("max_retries", 4)
+    base = sc.get("backoff_base", 1.0)
+    allowed = set(task.get("allowed_tools", []))
+    max_steps = task.get("max_steps", 6)
+    budget = task.get("budget_tokens")
+    approval_token = task.get("approval_token")
+
+    sleeps_before = len(clock.sleeps)
+    tok = {"planner": 0, "actor": 0, "critic": 0}
+    cost = {"usd": 0.0}
+    scores = []
+    best = {"score": None, "answer": None, "attempt": None}
+    denied, blocked, tool_errors = [], [], []
+    state = {"steps": 0, "skipped": 0}
+    status = "best_effort"
+    attempts_used = 0
+    final = {"answer": None, "attempt": None}
+    feedback = None
+
+    task_span = tracer.start(task_id, None, "task", task_id, {"request": task["request"]})
