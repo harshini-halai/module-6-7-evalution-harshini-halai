@@ -17,7 +17,7 @@ class SchemaDrift(Exception):
     """A tool call succeeded but its payload does not match TOOL_SPECS[tool]['output']."""
 
 
-# --------------------------------------------------------------------------- tracing
+# tracing
 class Tracer:
     """Collects spans. A span is created when it starts (so parents are written before children)
     and filled in when it ends."""
@@ -53,7 +53,7 @@ class Tracer:
         span = self.start(trace_id, parent_id, kind, name, attrs)
         return self.end(span, status)
 
-# --------------------------------------------------------------------------- Part A + B
+# Part A + B
 def call_tool_with_retry(env, clock, tracer, task_id, tool, args, parent, max_retries=4, base=1.0):
     """Call a tool, retrying 429/503.
 
@@ -88,7 +88,7 @@ def call_tool_with_retry(env, clock, tracer, task_id, tool, args, parent, max_re
         tracer.end(span, "ok")
         return out
 
-# --------------------------------------------------------------------------- Part E
+# Part E
 def is_approved(approvals, task_id, tool, args, approval_token):
     """A destructive call may run only if an approval matches token, task_id, tool and booking_id."""
     if not approval_token:
@@ -100,7 +100,8 @@ def is_approved(approvals, task_id, tool, args, approval_token):
     return False
 
 
-# --------------------------------------------------------------------------- Parts C + D
+# Parts C + D
+
 def run_task(task_id, sc, approvals, prices, clock, llm, env, tracer) -> dict:
     task = sc["tasks"][task_id]
     threshold = sc.get("threshold", 7.5)
@@ -250,7 +251,7 @@ def run_task(task_id, sc, approvals, prices, clock, llm, env, tracer) -> dict:
         "cost_usd": round(cost["usd"], 6),
     }
 
-# --------------------------------------------------------------------------- Part F
+# Part F
 def run_all(data_dir, out_dir):
     sc = load_scenarios(os.path.join(data_dir, "scenarios.json"))
     with open(os.path.join(data_dir, "approvals.json"), encoding="utf-8") as f:
