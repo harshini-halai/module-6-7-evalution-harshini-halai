@@ -1,0 +1,104 @@
+{
+ "V01": {
+  "receipt_id": "R03",
+  "doc_id": "EXP-NOV-01",
+  "page": 3,
+  "location": "bottom"
+ },
+ "V02": {
+  "receipt_id": "R01",
+  "doc_id": "EXP-NOV-01",
+  "page": 1,
+  "location": "bottom-right"
+ },
+ "V03": {
+  "receipt_id": "R21",
+  "doc_id": "EXP-NOV-03",
+  "page": 5,
+  "location": "top-right"
+ },
+ "V04": {
+  "receipt_id": "R06",
+  "doc_id": "EXP-NOV-01",
+  "page": 6,
+  "location": "middle"
+ },
+ "V05": {
+  "receipt_id": "R07",
+  "doc_id": "EXP-NOV-01",
+  "page": 7,
+  "location": "top"
+ },
+ "V06": {
+  "receipt_id": "R09",
+  "doc_id": "EXP-NOV-02",
+  "page": 1,
+  "location": "middle"
+ },
+ "V07": {
+  "receipt_id": "R10",
+  "doc_id": "EXP-NOV-02",
+  "page": 2,
+  "location": "bottom-right"
+ },
+ "V08": {
+  "receipt_id": "R12",
+  "doc_id": "EXP-NOV-02",
+  "page": 4,
+  "location": "top-right"
+ },
+ "V09": {
+  "receipt_id": "R15",
+  "doc_id": "EXP-NOV-02",
+  "page": 7,
+  "location": "middle"
+ },
+ "V10": {
+  "receipt_id": "R08",
+  "doc_id": "EXP-NOV-01",
+  "page": 8,
+  "location": "bottom"
+ },
+ "V11": {
+  "receipt_id": "R17",
+  "doc_id": "EXP-NOV-03",
+  "page": 1,
+  "location": "top-right"
+ },
+ "V12": {
+  "receipt_id": "R18",
+  "doc_id": "EXP-NOV-03",
+  "page": 2,
+  "location": "bottom-right"
+ },
+ "V13": {
+  "receipt_id": "R23",
+  "doc_id": "EXP-NOV-03",
+  "page": 7,
+  "location": "bottom-right"
+ },
+ "V14": {
+  "receipt_id": "R13",
+  "doc_id": "EXP-NOV-02",
+  "page": 5,
+  "location": "bottom"
+ },
+ "V15": {
+  "receipt_id": "R11",
+  "doc_id": "EXP-NOV-02",
+  "page": 3,
+  "location": "bottom-right"
+ },
+ "V16": {
+  "receipt_id": "R16",
+  "doc_id": "EXP-NOV-02",
+  "page": 8,
+  "location": null
+ },
+ "V17": {
+  "receipt_id": "R20",
+  "doc_id": "EXP-NOV-03",
+  "page": 4,
+  "location": null
+ }
+}

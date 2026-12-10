@@ -1,0 +1,67 @@
+{
+ "type": "object",
+ "required": [
+  "vendor",
+  "date",
+  "currency",
+  "items",
+  "subtotal",
+  "tax",
+  "total"
+ ],
+ "properties": {
+  "vendor": {
+   "type": "string",
+   "minLength": 1
+  },
+  "date": {
+   "type": "string",
+   "format": "YYYY-MM-DD"
+  },
+  "currency": {
+   "enum": [
+    "INR",
+    "USD",
+    "EUR",
+    "GBP"
+   ]
+  },
+  "items": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "desc",
+     "qty",
+     "unit_price"
+    ],
+    "properties": {
+     "desc": {
+      "type": "string"
+     },
+     "qty": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "unit_price": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   }
+  },
+  "subtotal": {
+   "type": "number",
+   "minimum": 0
+  },
+  "tax": {
+   "type": "number",
+   "minimum": 0
+  },
+  "total": {
+   "type": "number",
+   "minimum": 0
+  }
+ }
+}
