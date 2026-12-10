@@ -51,3 +51,38 @@ class Tracer:
     def instant(self, trace_id, parent_id, kind, name, status, attrs=None):
         span = self.start(trace_id, parent_id, kind, name, attrs)
         return self.end(span, status)
+
+# --------------------------------------------------------------------------- Part A + B
+def call_tool_with_retry(env, clock, tracer, task_id, tool, args, parent, max_retries=4, base=1.0):
+    """Call a tool, retrying 429/503.
+
+    - waits e.retry_after if the server sent one, otherwise base * 2**i (i = retry index from 0)
+    - at most max_retries retries (max_retries + 1 calls), then raises ToolFailed
+    - one tool span per call attempt
+    - a successful payload that does not match the tool's output schema raises SchemaDrift (never retried)
+    """
+    parent_id = parent["span_id"] if isinstance(parent, dict) else parent
+    i = 0  # retry index
+    while True:
+        span = tracer.start(task_id, parent_id, "tool", tool,
+                            {"tool": tool, "args": args, "call_attempt": i + 1})
+        try:
+            out = env.call(task_id, tool, args)
+        except (RateLimited, ToolUnavailable) as e:
+            retry_after = getattr(e, "retry_after", None)
+            code = 429 if isinstance(e, RateLimited) else 503
+            if i >= max_retries:
+                tracer.end(span, "error", http=code, retry_after=retry_after, gave_up=True)
+                raise ToolFailed(f"{tool}: still failing after {max_retries} retries (last HTTP {code})")
+            wait = retry_after if retry_after is not None else base * (2 ** i)
+            tracer.end(span, "error", http=code, retry_after=retry_after, wait_s=wait,
+                       wait_source="retry_after" if retry_after is not None else "backoff")
+            clock.sleep(wait)
+            i += 1
+            continue
+        problems = validate_output(tool, out)
+        if problems:
+            tracer.end(span, "schema_drift", problems=problems)
+            raise SchemaDrift(f"{tool}: {'; '.join(problems)}")
+        tracer.end(span, "ok")
+        return out
