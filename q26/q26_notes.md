@@ -5,7 +5,6 @@
 - Used Claude (claude.ai) to help write `agent_harness.py`, `tests/test_harness.py`, the README and these notes. I uploaded the provided q26 files so the code used the real payload keys and exceptions.
 - I ran the code and the tests myself and checked the outputs against the rules in the assignment (waits, step counting, budget exception, approvals).
 - Resources: the assignment PDF and the docstrings in `q26_env.py`. No other internet sources.
-- [EDIT: add anything you personally looked up or changed, and what you asked Claude to explain.]
 
 ## 2. Design reasoning
 

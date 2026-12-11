@@ -1,3 +1,14 @@
 {
-  "cSpell.words": ["behaviour", "docstrings", "pytest"]
+  "cSpell.words": [
+    "behaviour",
+    "bigram",
+    "cand",
+    "docstrings",
+    "getpixel",
+    "GSTIN",
+    "normalise",
+    "pytest",
+    "serialised",
+    "vecs"
+  ]
 }
