@@ -1,4 +1,4 @@
-
+"""Offline tests for the Q26 harness. Small fake tools / fake LLM are used where that makes a test clearer."""
 import os
 import sys
 
@@ -8,11 +8,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 import agent_harness as h
 from agent_harness import (Tracer, ToolFailed, SchemaDrift, call_tool_with_retry, run_task, run_all)
-from q26_env import FakeClock, RateLimited, ToolUnavailable, MODELS  # pyright: ignore[reportMissingImports]
+from q26_env import FakeClock, RateLimited, ToolUnavailable, MODELS
 
 DATA = os.environ.get("Q26_DATA", os.path.join(HERE, "..", "..", "data", "q26"))
 
 
+# ----------------------------------------------------------------- fakes
 class FakeEnv:
     """Raises the given exceptions in order, then returns `payload`. Records calls like ToolEnv.calls."""
     def __init__(self, failures=(), payload=None):
@@ -62,12 +63,14 @@ def run(sc, llm, env, approvals=None):
 GOOD_FLIGHTS = {"results": []}
 
 
+# ----------------------------------------------------------------- Part A
 def test_retry_after_header_is_honoured_exactly():
     clock = FakeClock()
     env = FakeEnv([RateLimited(7.0), RateLimited(2.5)], GOOD_FLIGHTS)
     out = call_tool_with_retry(env, clock, Tracer(clock), "TX", "search_flights", {}, None)
     assert out == GOOD_FLIGHTS
     assert clock.sleeps == [7.0, 2.5]          # not the backoff values 1.0 / 2.0
+
 
 def test_no_header_uses_exponential_backoff():
     clock = FakeClock()
