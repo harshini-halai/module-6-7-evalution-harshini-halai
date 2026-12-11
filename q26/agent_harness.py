@@ -1,12 +1,12 @@
+
 import csv
 import json
 import os
 import sys
 
 sys.path.insert(0, os.environ.get("Q26_DATA", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "q26")))
-from q26_env import (  # pyright: ignore[reportMissingImports]
-                     FakeClock, MockLLM, ToolEnv, RateLimited, ToolUnavailable, TOOL_SPECS, MODELS,
-                     load_scenarios, validate_output)   
+from q26_env import (FakeClock, MockLLM, ToolEnv, RateLimited, ToolUnavailable, TOOL_SPECS, MODELS,
+                     load_scenarios, validate_output)
 
 
 class ToolFailed(Exception):
@@ -53,6 +53,7 @@ class Tracer:
         span = self.start(trace_id, parent_id, kind, name, attrs)
         return self.end(span, status)
 
+
 # Part A + B
 def call_tool_with_retry(env, clock, tracer, task_id, tool, args, parent, max_retries=4, base=1.0):
     """Call a tool, retrying 429/503.
@@ -88,6 +89,7 @@ def call_tool_with_retry(env, clock, tracer, task_id, tool, args, parent, max_re
         tracer.end(span, "ok")
         return out
 
+
 # Part E
 def is_approved(approvals, task_id, tool, args, approval_token):
     """A destructive call may run only if an approval matches token, task_id, tool and booking_id."""
@@ -101,7 +103,6 @@ def is_approved(approvals, task_id, tool, args, approval_token):
 
 
 # Parts C + D
-
 def run_task(task_id, sc, approvals, prices, clock, llm, env, tracer) -> dict:
     task = sc["tasks"][task_id]
     threshold = sc.get("threshold", 7.5)
@@ -251,6 +252,7 @@ def run_task(task_id, sc, approvals, prices, clock, llm, env, tracer) -> dict:
         "cost_usd": round(cost["usd"], 6),
     }
 
+
 # Part F
 def run_all(data_dir, out_dir):
     sc = load_scenarios(os.path.join(data_dir, "scenarios.json"))
@@ -291,3 +293,20 @@ if __name__ == "__main__":
     for r in res:
         print(r["task_id"], r["status"], "att", r["attempts_used"], "final", r["final_attempt"],
               "scores", r["scores"], "sleeps", r["sleeps"], "tok", r["tokens"]["total"], "$", r["cost_usd"])
+
+def test_integration_critic_feedback_is_passed_to_the_next_attempt(full_run):
+    # The real MockLLM only improves when the previous critique is passed back, so these
+    # statuses break if feedback is dropped (T02 and T14 would become best_effort).
+    results, _, _, _ = full_run
+    assert results["T02"]["status"] == "accepted" and results["T02"]["attempts_used"] == 2
+    assert results["T14"]["status"] == "accepted" and results["T14"]["attempts_used"] == 3
+    assert results["T06"]["status"] == "best_effort" and results["T06"]["final_attempt"] == 2
+    assert results["T11"]["status"] == "budget_exceeded" and results["T11"]["tokens"]["total"] == 4537
+
+
+def test_integration_retry_waits_on_real_scenarios(full_run):
+    results, _, _, _ = full_run
+    assert results["T03"]["sleeps"] == [3.0, 2.0, 5.0]
+    assert results["T04"]["sleeps"] == [1.0, 2.0, 4.0, 8.0]
+    assert results["T04"]["tool_errors"] == [{"tool": "search_flights", "error": "tool_failed"}]
+    assert results["T05"]["tool_errors"] == [{"tool": "search_flights", "error": "schema_drift"}]
