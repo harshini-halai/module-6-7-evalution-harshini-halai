@@ -5,7 +5,7 @@ import os
 import sys
 
 sys.path.insert(0, os.environ.get("Q26_DATA", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "q26")))
-from q26_env import (FakeClock, MockLLM, ToolEnv, RateLimited, ToolUnavailable, TOOL_SPECS, MODELS,
+from q26_env import (FakeClock, MockLLM, ToolEnv, RateLimited, ToolUnavailable, TOOL_SPECS, MODELS,  # pyright: ignore[reportMissingImports]
                      load_scenarios, validate_output)
 
 

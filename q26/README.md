@@ -1,10 +1,7 @@
 # Q26 - Agent reliability harness
 
 Run everything (offline, under a second):
-
-```
 python q26/agent_harness.py
-```
 
 This writes `q26/out/results.json`, `q26/out/trace.jsonl` and `q26/out/cost_report.csv`.
 Tests: `cd q26 && python -m pytest -q` (25 tests, offline, no API key).
@@ -13,7 +10,7 @@ The provided data is read from `data/q26` (or the `Q26_DATA` environment variabl
 ## 1. Results
 
 | Task | Status | Attempts | Final attempt | Scores | Waits (s) | Total tokens | Cost (USD) |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | T01 | accepted | 1 | 1 | 8.4 | - | 1666 | 0.009775 |
 | T02 | accepted | 2 | 2 | 6.0, 8.1 | - | 3320 | 0.020528 |
 | T03 | accepted | 1 | 1 | 8.0 | 3, 2, 5 | 1393 | 0.008699 |
@@ -69,11 +66,11 @@ The budget is 4,000 tokens. After the attempt-2 critic the total was 3,962, stil
 From the trace (20 to 21 LLM calls per model):
 
 | Model | Tokens | Cost (USD) | Share |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | kestrel-plan-s (planner) | 8803 | 0.0064 | 3% |
 | kestrel-act-m (actor) | 16908 | 0.0858 | 42% |
 | osprey-judge-l (critic) | 8686 | 0.1120 | 55% |
 
 The critic costs the most even though it uses the fewest tokens, because its price per token is the highest: USD 0.01 per 1k prompt tokens and 0.03 per 1k completion tokens, against 0.003 and 0.012 for the actor. Its prompt tokens alone (7,429) cost USD 0.0743.
 
-Proposal: make the critic prompt smaller (only the request, the answer and a short rubric, without the full tool dumps). The acceptance threshold stays at 7.5. If this cuts critic prompt tokens by 40%, it saves about 0.4 x 0.0743 = USD 0.030, which is about 15% of the USD 0.204 total. This is an estimate: the real saving depends on how compressible the critic prompt is.
+Proposal: make the critic prompt smaller (only the request, the answer and a short rubric, without the full tool dumps). The acceptance threshold stays at 7.5. If this cuts critic prompt tokens by 40%, it saves about 0.4 x 0.0743 = USD 0.030, which is about 15% of the USD 0.204 total. This is an estimate: the real saving depends on how compressible the critic prompt is

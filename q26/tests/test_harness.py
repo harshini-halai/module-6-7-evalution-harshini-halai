@@ -5,15 +5,16 @@ import sys
 import pytest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, ".."))
+Q26_ROOT = os.path.join(HERE, "..")
+sys.path.insert(0, Q26_ROOT)
 import agent_harness as h
 from agent_harness import (Tracer, ToolFailed, SchemaDrift, call_tool_with_retry, run_task, run_all)
-from q26_env import FakeClock, RateLimited, ToolUnavailable, MODELS
+from q26_env import FakeClock, RateLimited, ToolUnavailable, MODELS  # pyright: ignore[reportMissingImports]
 
 DATA = os.environ.get("Q26_DATA", os.path.join(HERE, "..", "..", "data", "q26"))
 
 
-# ----------------------------------------------------------------- fakes
+# fakes
 class FakeEnv:
     """Raises the given exceptions in order, then returns `payload`. Records calls like ToolEnv.calls."""
     def __init__(self, failures=(), payload=None):

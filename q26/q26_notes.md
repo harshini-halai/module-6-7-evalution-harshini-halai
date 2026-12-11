@@ -31,4 +31,4 @@ The same hole exists for other values and for repeats: an approval is not single
 
 What I would add: include the amount (and any other risky argument) in the approval and require an exact match or a maximum; make approvals single-use with an expiry; and show the human approver the exact call (tool plus arguments) before approving.
 
-The trade-off: stricter matching means more refused or re-approved calls and more work for the admin, but it removes a whole class of silent over-spend.
+The trade-off: stricter matching means more refused or re-approved calls and more work for the admin, but it removes a whole class of silent over-spend
