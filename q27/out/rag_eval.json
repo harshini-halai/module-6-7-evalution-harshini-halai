@@ -1,0 +1,1542 @@
+{
+  "configs": {
+    "raw": {
+      "questions": 15,
+      "block_hit_at_1": 3,
+      "block_hit_at_3": 5,
+      "page_hit_at_1": 11,
+      "page_hit_at_3": 15,
+      "block_hit_at_1_rate": 0.2,
+      "block_hit_at_3_rate": 0.333,
+      "page_hit_at_1_rate": 0.733,
+      "page_hit_at_3_rate": 1.0,
+      "null_questions": 2,
+      "null_returned_rejected_in_top3": 0
+    },
+    "contextual": {
+      "questions": 15,
+      "block_hit_at_1": 3,
+      "block_hit_at_3": 8,
+      "page_hit_at_1": 11,
+      "page_hit_at_3": 15,
+      "block_hit_at_1_rate": 0.2,
+      "block_hit_at_3_rate": 0.533,
+      "page_hit_at_1_rate": 0.733,
+      "page_hit_at_3_rate": 1.0,
+      "null_questions": 2,
+      "null_returned_rejected_in_top3": 0
+    },
+    "own": {
+      "questions": 15,
+      "block_hit_at_1": 14,
+      "block_hit_at_3": 15,
+      "page_hit_at_1": 14,
+      "page_hit_at_3": 15,
+      "block_hit_at_1_rate": 0.933,
+      "block_hit_at_3_rate": 1.0,
+      "page_hit_at_1_rate": 0.933,
+      "page_hit_at_3_rate": 1.0,
+      "null_questions": 2,
+      "null_returned_rejected_in_top3": 0
+    }
+  },
+  "per_question": {
+    "V01": {
+      "query": "How was the Croma bill of 13 Nov paid?",
+      "expected": [
+        "EXP-NOV-01",
+        3,
+        "bottom"
+      ],
+      "raw": {
+        "top3": [
+          {
+            "receipt_id": "R23",
+            "doc_id": "EXP-NOV-03",
+            "page": 7,
+            "location": "bottom",
+            "score": 0.3333
+          },
+          {
+            "receipt_id": "R03",
+            "doc_id": "EXP-NOV-01",
+            "page": 3,
+            "location": "bottom",
+            "score": 0.3032
+          },
+          {
+            "receipt_id": "R03",
+            "doc_id": "EXP-NOV-01",
+            "page": 3,
+            "location": "top-right",
+            "score": 0.2801
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": true
+      },
+      "contextual": {
+        "top3": [
+          {
+            "receipt_id": "R03",
+            "doc_id": "EXP-NOV-01",
+            "page": 3,
+            "location": "bottom",
+            "score": 0.4354
+          },
+          {
+            "receipt_id": "R03",
+            "doc_id": "EXP-NOV-01",
+            "page": 3,
+            "location": "top-right",
+            "score": 0.3829
+          },
+          {
+            "receipt_id": "R03",
+            "doc_id": "EXP-NOV-01",
+            "page": 3,
+            "location": "top",
+            "score": 0.3671
+          }
+        ],
+        "block_hit_at_1": true,
+        "block_hit_at_3": true
+      },
+      "own": {
+        "top3": [
+          {
+            "receipt_id": "R03",
+            "doc_id": "EXP-NOV-01",
+            "page": 3,
+            "location": "bottom",
+            "score": 1.8184
+          },
+          {
+            "receipt_id": "R23",
+            "doc_id": "EXP-NOV-03",
+            "page": 7,
+            "location": "bottom",
+            "score": 1.2693
+          },
+          {
+            "receipt_id": "R08",
+            "doc_id": "EXP-NOV-01",
+            "page": 8,
+            "location": "bottom",
+            "score": 1.2285
+          }
+        ],
+        "block_hit_at_1": true,
+        "block_hit_at_3": true
+      }
+    },
+    "V02": {
+      "query": "GST amount on the Chai Point samosa bill",
+      "expected": [
+        "EXP-NOV-01",
+        1,
+        "bottom-right"
+      ],
+      "raw": {
+        "top3": [
+          {
+            "receipt_id": "R01",
+            "doc_id": "EXP-NOV-01",
+            "page": 1,
+            "location": "top",
+            "score": 0.3411
+          },
+          {
+            "receipt_id": "R13",
+            "doc_id": "EXP-NOV-02",
+            "page": 5,
+            "location": "top",
+            "score": 0.3411
+          },
+          {
+            "receipt_id": "R01",
+            "doc_id": "EXP-NOV-01",
+            "page": 1,
+            "location": "bottom",
+            "score": 0.3103
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": false
+      },
+      "contextual": {
+        "top3": [
+          {
+            "receipt_id": "R13",
+            "doc_id": "EXP-NOV-02",
+            "page": 5,
+            "location": "top",
+            "score": 0.3985
+          },
+          {
+            "receipt_id": "R01",
+            "doc_id": "EXP-NOV-01",
+            "page": 1,
+            "location": "top",
+            "score": 0.3893
+          },
+          {
+            "receipt_id": "R13",
+            "doc_id": "EXP-NOV-02",
+            "page": 5,
+            "location": "bottom",
+            "score": 0.387
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": false
+      },
+      "own": {
+        "top3": [
+          {
+            "receipt_id": "R13",
+            "doc_id": "EXP-NOV-02",
+            "page": 5,
+            "location": "bottom-right",
+            "score": 1.7309
+          },
+          {
+            "receipt_id": "R01",
+            "doc_id": "EXP-NOV-01",
+            "page": 1,
+            "location": "bottom-right",
+            "score": 1.7254
+          },
+          {
+            "receipt_id": "R21",
+            "doc_id": "EXP-NOV-03",
+            "page": 5,
+            "location": "bottom-right",
+            "score": 0.5976
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": true
+      }
+    },
+    "V03": {
+      "query": "Bill number of the IndiGo receipt for one seat 12C",
+      "expected": [
+        "EXP-NOV-03",
+        5,
+        "top-right"
+      ],
+      "raw": {
+        "top3": [
+          {
+            "receipt_id": "R21",
+            "doc_id": "EXP-NOV-03",
+            "page": 5,
+            "location": "middle",
+            "score": 0.3151
+          },
+          {
+            "receipt_id": "R21",
+            "doc_id": "EXP-NOV-03",
+            "page": 5,
+            "location": "top",
+            "score": 0.1574
+          },
+          {
+            "receipt_id": "R21",
+            "doc_id": "EXP-NOV-03",
+            "page": 5,
+            "location": "bottom",
+            "score": 0.1274
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": false
+      },
+      "contextual": {
+        "top3": [
+          {
+            "receipt_id": "R21",
+            "doc_id": "EXP-NOV-03",
+            "page": 5,
+            "location": "middle",
+            "score": 0.2855
+          },
+          {
+            "receipt_id": "R21",
+            "doc_id": "EXP-NOV-03",
+            "page": 5,
+            "location": "top",
+            "score": 0.1506
+          },
+          {
+            "receipt_id": "R21",
+            "doc_id": "EXP-NOV-03",
+            "page": 5,
+            "location": "top-right",
+            "score": 0.1485
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": true
+      },
+      "own": {
+        "top3": [
+          {
+            "receipt_id": "R21",
+            "doc_id": "EXP-NOV-03",
+            "page": 5,
+            "location": "top-right",
+            "score": 0.796
+          },
+          {
+            "receipt_id": "R14",
+            "doc_id": "EXP-NOV-02",
+            "page": 6,
+            "location": "top-right",
+            "score": 0.2469
+          },
+          {
+            "receipt_id": "R15",
+            "doc_id": "EXP-NOV-02",
+            "page": 7,
+            "location": "top-right",
+            "score": 0.2415
+          }
+        ],
+        "block_hit_at_1": true,
+        "block_hit_at_3": true
+      }
+    },
+    "V04": {
+      "query": "Silk stole and cotton kurta bought at FabIndia on 8 Nov",
+      "expected": [
+        "EXP-NOV-01",
+        6,
+        "middle"
+      ],
+      "raw": {
+        "top3": [
+          {
+            "receipt_id": "R06",
+            "doc_id": "EXP-NOV-01",
+            "page": 6,
+            "location": "middle",
+            "score": 0.3411
+          },
+          {
+            "receipt_id": "R14",
+            "doc_id": "EXP-NOV-02",
+            "page": 6,
+            "location": "middle",
+            "score": 0.3411
+          },
+          {
+            "receipt_id": "R06",
+            "doc_id": "EXP-NOV-01",
+            "page": 6,
+            "location": "top",
+            "score": 0.1469
+          }
+        ],
+        "block_hit_at_1": true,
+        "block_hit_at_3": true
+      },
+      "contextual": {
+        "top3": [
+          {
+            "receipt_id": "R14",
+            "doc_id": "EXP-NOV-02",
+            "page": 6,
+            "location": "middle",
+            "score": 0.3794
+          },
+          {
+            "receipt_id": "R06",
+            "doc_id": "EXP-NOV-01",
+            "page": 6,
+            "location": "middle",
+            "score": 0.3733
+          },
+          {
+            "receipt_id": "R19",
+            "doc_id": "EXP-NOV-03",
+            "page": 3,
+            "location": "top",
+            "score": 0.2048
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": true
+      },
+      "own": {
+        "top3": [
+          {
+            "receipt_id": "R06",
+            "doc_id": "EXP-NOV-01",
+            "page": 6,
+            "location": "middle",
+            "score": 1.511
+          },
+          {
+            "receipt_id": "R19",
+            "doc_id": "EXP-NOV-03",
+            "page": 3,
+            "location": "middle",
+            "score": 1.082
+          },
+          {
+            "receipt_id": "R14",
+            "doc_id": "EXP-NOV-02",
+            "page": 6,
+            "location": "middle",
+            "score": 1.0735
+          }
+        ],
+        "block_hit_at_1": true,
+        "block_hit_at_3": true
+      }
+    },
+    "V05": {
+      "query": "GSTIN of the Decathlon store that sold running shoes and water bottles",
+      "expected": [
+        "EXP-NOV-01",
+        7,
+        "top"
+      ],
+      "raw": {
+        "top3": [
+          {
+            "receipt_id": "R06",
+            "doc_id": "EXP-NOV-01",
+            "page": 6,
+            "location": "top",
+            "score": 0.2939
+          },
+          {
+            "receipt_id": "R07",
+            "doc_id": "EXP-NOV-01",
+            "page": 7,
+            "location": "top",
+            "score": 0.2939
+          },
+          {
+            "receipt_id": "R14",
+            "doc_id": "EXP-NOV-02",
+            "page": 6,
+            "location": "top",
+            "score": 0.2939
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": true
+      },
+      "contextual": {
+        "top3": [
+          {
+            "receipt_id": "R07",
+            "doc_id": "EXP-NOV-01",
+            "page": 7,
+            "location": "middle",
+            "score": 0.2533
+          },
+          {
+            "receipt_id": "R19",
+            "doc_id": "EXP-NOV-03",
+            "page": 3,
+            "location": "middle",
+            "score": 0.2365
+          },
+          {
+            "receipt_id": "R19",
+            "doc_id": "EXP-NOV-03",
+            "page": 3,
+            "location": "top",
+            "score": 0.2048
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": false
+      },
+      "own": {
+        "top3": [
+          {
+            "receipt_id": "R07",
+            "doc_id": "EXP-NOV-01",
+            "page": 7,
+            "location": "top",
+            "score": 0.7563
+          },
+          {
+            "receipt_id": "R19",
+            "doc_id": "EXP-NOV-03",
+            "page": 3,
+            "location": "top",
+            "score": 0.7226
+          },
+          {
+            "receipt_id": "R14",
+            "doc_id": "EXP-NOV-02",
+            "page": 6,
+            "location": "top",
+            "score": 0.6011
+          }
+        ],
+        "block_hit_at_1": true,
+        "block_hit_at_3": true
+      }
+    },
+    "V06": {
+      "query": "Room night and three breakfasts at Taj Vivanta",
+      "expected": [
+        "EXP-NOV-02",
+        1,
+        "middle"
+      ],
+      "raw": {
+        "top3": [
+          {
+            "receipt_id": "R09",
+            "doc_id": "EXP-NOV-02",
+            "page": 1,
+            "location": "top",
+            "score": 0.3411
+          },
+          {
+            "receipt_id": "R17",
+            "doc_id": "EXP-NOV-03",
+            "page": 1,
+            "location": "top",
+            "score": 0.3411
+          },
+          {
+            "receipt_id": "R17",
+            "doc_id": "EXP-NOV-03",
+            "page": 1,
+            "location": "middle",
+            "score": 0.3228
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": false
+      },
+      "contextual": {
+        "top3": [
+          {
+            "receipt_id": "R17",
+            "doc_id": "EXP-NOV-03",
+            "page": 1,
+            "location": "middle",
+            "score": 0.3969
+          },
+          {
+            "receipt_id": "R09",
+            "doc_id": "EXP-NOV-02",
+            "page": 1,
+            "location": "middle",
+            "score": 0.3941
+          },
+          {
+            "receipt_id": "R09",
+            "doc_id": "EXP-NOV-02",
+            "page": 1,
+            "location": "top",
+            "score": 0.317
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": true
+      },
+      "own": {
+        "top3": [
+          {
+            "receipt_id": "R09",
+            "doc_id": "EXP-NOV-02",
+            "page": 1,
+            "location": "middle",
+            "score": 1.3714
+          },
+          {
+            "receipt_id": "R17",
+            "doc_id": "EXP-NOV-03",
+            "page": 1,
+            "location": "middle",
+            "score": 1.3068
+          },
+          {
+            "receipt_id": "R14",
+            "doc_id": "EXP-NOV-02",
+            "page": 6,
+            "location": "middle",
+            "score": 0.1921
+          }
+        ],
+        "block_hit_at_1": true,
+        "block_hit_at_3": true
+      }
+    },
+    "V07": {
+      "query": "Total paid on the Ola toll receipt dated 4 Nov",
+      "expected": [
+        "EXP-NOV-02",
+        2,
+        "bottom-right"
+      ],
+      "raw": {
+        "top3": [
+          {
+            "receipt_id": "R10",
+            "doc_id": "EXP-NOV-02",
+            "page": 2,
+            "location": "bottom",
+            "score": 0.3269
+          },
+          {
+            "receipt_id": "R07",
+            "doc_id": "EXP-NOV-01",
+            "page": 7,
+            "location": "bottom-right",
+            "score": 0.2078
+          },
+          {
+            "receipt_id": "R10",
+            "doc_id": "EXP-NOV-02",
+            "page": 2,
+            "location": "top",
+            "score": 0.1469
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": false
+      },
+      "contextual": {
+        "top3": [
+          {
+            "receipt_id": "R10",
+            "doc_id": "EXP-NOV-02",
+            "page": 2,
+            "location": "bottom",
+            "score": 0.3155
+          },
+          {
+            "receipt_id": "R10",
+            "doc_id": "EXP-NOV-02",
+            "page": 2,
+            "location": "middle",
+            "score": 0.2402
+          },
+          {
+            "receipt_id": "R04",
+            "doc_id": "EXP-NOV-01",
+            "page": 4,
+            "location": "bottom",
+            "score": 0.2381
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": false
+      },
+      "own": {
+        "top3": [
+          {
+            "receipt_id": "R10",
+            "doc_id": "EXP-NOV-02",
+            "page": 2,
+            "location": "bottom-right",
+            "score": 1.6987
+          },
+          {
+            "receipt_id": "R19",
+            "doc_id": "EXP-NOV-03",
+            "page": 3,
+            "location": "bottom-right",
+            "score": 0.7999
+          },
+          {
+            "receipt_id": "R04",
+            "doc_id": "EXP-NOV-01",
+            "page": 4,
+            "location": "bottom-right",
+            "score": 0.615
+          }
+        ],
+        "block_hit_at_1": true,
+        "block_hit_at_3": true
+      }
+    },
+    "V08": {
+      "query": "Date on the WeWork day pass bill",
+      "expected": [
+        "EXP-NOV-02",
+        4,
+        "top-right"
+      ],
+      "raw": {
+        "top3": [
+          {
+            "receipt_id": "R12",
+            "doc_id": "EXP-NOV-02",
+            "page": 4,
+            "location": "middle",
+            "score": 0.3411
+          },
+          {
+            "receipt_id": "R19",
+            "doc_id": "EXP-NOV-03",
+            "page": 3,
+            "location": "top-right",
+            "score": 0.3001
+          },
+          {
+            "receipt_id": "R01",
+            "doc_id": "EXP-NOV-01",
+            "page": 1,
+            "location": "top-right",
+            "score": 0.2801
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": false
+      },
+      "contextual": {
+        "top3": [
+          {
+            "receipt_id": "R12",
+            "doc_id": "EXP-NOV-02",
+            "page": 4,
+            "location": "middle",
+            "score": 0.3085
+          },
+          {
+            "receipt_id": "R12",
+            "doc_id": "EXP-NOV-02",
+            "page": 4,
+            "location": "top-right",
+            "score": 0.2482
+          },
+          {
+            "receipt_id": "R19",
+            "doc_id": "EXP-NOV-03",
+            "page": 3,
+            "location": "top-right",
+            "score": 0.2114
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": true
+      },
+      "own": {
+        "top3": [
+          {
+            "receipt_id": "R12",
+            "doc_id": "EXP-NOV-02",
+            "page": 4,
+            "location": "top-right",
+            "score": 0.924
+          },
+          {
+            "receipt_id": "R19",
+            "doc_id": "EXP-NOV-03",
+            "page": 3,
+            "location": "top-right",
+            "score": 0.2821
+          },
+          {
+            "receipt_id": "R10",
+            "doc_id": "EXP-NOV-02",
+            "page": 2,
+            "location": "top-right",
+            "score": 0.1659
+          }
+        ],
+        "block_hit_at_1": true,
+        "block_hit_at_3": true
+      }
+    },
+    "V09": {
+      "query": "Reliance Digital purchase of a power bank and HDMI cables",
+      "expected": [
+        "EXP-NOV-02",
+        7,
+        "middle"
+      ],
+      "raw": {
+        "top3": [
+          {
+            "receipt_id": "R11",
+            "doc_id": "EXP-NOV-02",
+            "page": 3,
+            "location": "top",
+            "score": 0.3151
+          },
+          {
+            "receipt_id": "R15",
+            "doc_id": "EXP-NOV-02",
+            "page": 7,
+            "location": "top",
+            "score": 0.3151
+          },
+          {
+            "receipt_id": "R11",
+            "doc_id": "EXP-NOV-02",
+            "page": 3,
+            "location": "middle",
+            "score": 0.2866
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": false
+      },
+      "contextual": {
+        "top3": [
+          {
+            "receipt_id": "R15",
+            "doc_id": "EXP-NOV-02",
+            "page": 7,
+            "location": "middle",
+            "score": 0.3535
+          },
+          {
+            "receipt_id": "R11",
+            "doc_id": "EXP-NOV-02",
+            "page": 3,
+            "location": "middle",
+            "score": 0.3473
+          },
+          {
+            "receipt_id": "R11",
+            "doc_id": "EXP-NOV-02",
+            "page": 3,
+            "location": "top",
+            "score": 0.2927
+          }
+        ],
+        "block_hit_at_1": true,
+        "block_hit_at_3": true
+      },
+      "own": {
+        "top3": [
+          {
+            "receipt_id": "R15",
+            "doc_id": "EXP-NOV-02",
+            "page": 7,
+            "location": "middle",
+            "score": 1.243
+          },
+          {
+            "receipt_id": "R11",
+            "doc_id": "EXP-NOV-02",
+            "page": 3,
+            "location": "middle",
+            "score": 1.2279
+          },
+          {
+            "receipt_id": "R12",
+            "doc_id": "EXP-NOV-02",
+            "page": 4,
+            "location": "middle",
+            "score": 0.0835
+          }
+        ],
+        "block_hit_at_1": true,
+        "block_hit_at_3": true
+      }
+    },
+    "V10": {
+      "query": "How was the Rameshwaram Cafe masala dosa bill paid?",
+      "expected": [
+        "EXP-NOV-01",
+        8,
+        "bottom"
+      ],
+      "raw": {
+        "top3": [
+          {
+            "receipt_id": "R08",
+            "doc_id": "EXP-NOV-01",
+            "page": 8,
+            "location": "bottom",
+            "score": 0.4483
+          },
+          {
+            "receipt_id": "R24",
+            "doc_id": "EXP-NOV-03",
+            "page": 8,
+            "location": "bottom",
+            "score": 0.4483
+          },
+          {
+            "receipt_id": "R08",
+            "doc_id": "EXP-NOV-01",
+            "page": 8,
+            "location": "top",
+            "score": 0.3411
+          }
+        ],
+        "block_hit_at_1": true,
+        "block_hit_at_3": true
+      },
+      "contextual": {
+        "top3": [
+          {
+            "receipt_id": "R24",
+            "doc_id": "EXP-NOV-03",
+            "page": 8,
+            "location": "bottom",
+            "score": 0.3796
+          },
+          {
+            "receipt_id": "R08",
+            "doc_id": "EXP-NOV-01",
+            "page": 8,
+            "location": "bottom",
+            "score": 0.3785
+          },
+          {
+            "receipt_id": "R24",
+            "doc_id": "EXP-NOV-03",
+            "page": 8,
+            "location": "top",
+            "score": 0.318
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": true
+      },
+      "own": {
+        "top3": [
+          {
+            "receipt_id": "R08",
+            "doc_id": "EXP-NOV-01",
+            "page": 8,
+            "location": "bottom",
+            "score": 1.384
+          },
+          {
+            "receipt_id": "R24",
+            "doc_id": "EXP-NOV-03",
+            "page": 8,
+            "location": "bottom",
+            "score": 1.2972
+          },
+          {
+            "receipt_id": "R13",
+            "doc_id": "EXP-NOV-02",
+            "page": 5,
+            "location": "bottom",
+            "score": 0.2385
+          }
+        ],
+        "block_hit_at_1": true,
+        "block_hit_at_3": true
+      }
+    },
+    "V11": {
+      "query": "Bill number for the Taj Vivanta stay on 27 Nov",
+      "expected": [
+        "EXP-NOV-03",
+        1,
+        "top-right"
+      ],
+      "raw": {
+        "top3": [
+          {
+            "receipt_id": "R17",
+            "doc_id": "EXP-NOV-03",
+            "page": 1,
+            "location": "top-right",
+            "score": 0.4118
+          },
+          {
+            "receipt_id": "R09",
+            "doc_id": "EXP-NOV-02",
+            "page": 1,
+            "location": "top",
+            "score": 0.3151
+          },
+          {
+            "receipt_id": "R17",
+            "doc_id": "EXP-NOV-03",
+            "page": 1,
+            "location": "top",
+            "score": 0.3151
+          }
+        ],
+        "block_hit_at_1": true,
+        "block_hit_at_3": true
+      },
+      "contextual": {
+        "top3": [
+          {
+            "receipt_id": "R17",
+            "doc_id": "EXP-NOV-03",
+            "page": 1,
+            "location": "top-right",
+            "score": 0.485
+          },
+          {
+            "receipt_id": "R17",
+            "doc_id": "EXP-NOV-03",
+            "page": 1,
+            "location": "top",
+            "score": 0.4434
+          },
+          {
+            "receipt_id": "R17",
+            "doc_id": "EXP-NOV-03",
+            "page": 1,
+            "location": "bottom",
+            "score": 0.4306
+          }
+        ],
+        "block_hit_at_1": true,
+        "block_hit_at_3": true
+      },
+      "own": {
+        "top3": [
+          {
+            "receipt_id": "R17",
+            "doc_id": "EXP-NOV-03",
+            "page": 1,
+            "location": "top-right",
+            "score": 1.9857
+          },
+          {
+            "receipt_id": "R09",
+            "doc_id": "EXP-NOV-02",
+            "page": 1,
+            "location": "top-right",
+            "score": 1.5065
+          },
+          {
+            "receipt_id": "R14",
+            "doc_id": "EXP-NOV-02",
+            "page": 6,
+            "location": "top-right",
+            "score": 1.1589
+          }
+        ],
+        "block_hit_at_1": true,
+        "block_hit_at_3": true
+      }
+    },
+    "V12": {
+      "query": "Total on the Blue Tokai cold brew and croissant bill of 14 Nov",
+      "expected": [
+        "EXP-NOV-03",
+        2,
+        "bottom-right"
+      ],
+      "raw": {
+        "top3": [
+          {
+            "receipt_id": "R18",
+            "doc_id": "EXP-NOV-03",
+            "page": 2,
+            "location": "middle",
+            "score": 0.2706
+          },
+          {
+            "receipt_id": "R18",
+            "doc_id": "EXP-NOV-03",
+            "page": 2,
+            "location": "top-right",
+            "score": 0.2585
+          },
+          {
+            "receipt_id": "R02",
+            "doc_id": "EXP-NOV-01",
+            "page": 2,
+            "location": "top",
+            "score": 0.252
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": false
+      },
+      "contextual": {
+        "top3": [
+          {
+            "receipt_id": "R18",
+            "doc_id": "EXP-NOV-03",
+            "page": 2,
+            "location": "middle",
+            "score": 0.4363
+          },
+          {
+            "receipt_id": "R18",
+            "doc_id": "EXP-NOV-03",
+            "page": 2,
+            "location": "top-right",
+            "score": 0.3821
+          },
+          {
+            "receipt_id": "R18",
+            "doc_id": "EXP-NOV-03",
+            "page": 2,
+            "location": "top",
+            "score": 0.3578
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": false
+      },
+      "own": {
+        "top3": [
+          {
+            "receipt_id": "R18",
+            "doc_id": "EXP-NOV-03",
+            "page": 2,
+            "location": "bottom-right",
+            "score": 1.9566
+          },
+          {
+            "receipt_id": "R02",
+            "doc_id": "EXP-NOV-01",
+            "page": 2,
+            "location": "bottom-right",
+            "score": 1.4941
+          },
+          {
+            "receipt_id": "R12",
+            "doc_id": "EXP-NOV-02",
+            "page": 4,
+            "location": "bottom-right",
+            "score": 0.9568
+          }
+        ],
+        "block_hit_at_1": true,
+        "block_hit_at_3": true
+      }
+    },
+    "V13": {
+      "query": "GST charged on the Croma USB-C cables",
+      "expected": [
+        "EXP-NOV-03",
+        7,
+        "bottom-right"
+      ],
+      "raw": {
+        "top3": [
+          {
+            "receipt_id": "R23",
+            "doc_id": "EXP-NOV-03",
+            "page": 7,
+            "location": "middle",
+            "score": 0.2866
+          },
+          {
+            "receipt_id": "R03",
+            "doc_id": "EXP-NOV-01",
+            "page": 3,
+            "location": "top",
+            "score": 0.1704
+          },
+          {
+            "receipt_id": "R23",
+            "doc_id": "EXP-NOV-03",
+            "page": 7,
+            "location": "top",
+            "score": 0.1704
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": false
+      },
+      "contextual": {
+        "top3": [
+          {
+            "receipt_id": "R23",
+            "doc_id": "EXP-NOV-03",
+            "page": 7,
+            "location": "middle",
+            "score": 0.2716
+          },
+          {
+            "receipt_id": "R03",
+            "doc_id": "EXP-NOV-01",
+            "page": 3,
+            "location": "top",
+            "score": 0.1531
+          },
+          {
+            "receipt_id": "R23",
+            "doc_id": "EXP-NOV-03",
+            "page": 7,
+            "location": "top",
+            "score": 0.1531
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": false
+      },
+      "own": {
+        "top3": [
+          {
+            "receipt_id": "R23",
+            "doc_id": "EXP-NOV-03",
+            "page": 7,
+            "location": "bottom-right",
+            "score": 0.7873
+          },
+          {
+            "receipt_id": "R03",
+            "doc_id": "EXP-NOV-01",
+            "page": 3,
+            "location": "bottom-right",
+            "score": 0.5225
+          },
+          {
+            "receipt_id": "R24",
+            "doc_id": "EXP-NOV-03",
+            "page": 8,
+            "location": "bottom-right",
+            "score": 0.1595
+          }
+        ],
+        "block_hit_at_1": true,
+        "block_hit_at_3": true
+      }
+    },
+    "V14": {
+      "query": "Payment mode for the Chai Point masala chai bill",
+      "expected": [
+        "EXP-NOV-02",
+        5,
+        "bottom"
+      ],
+      "raw": {
+        "top3": [
+          {
+            "receipt_id": "R01",
+            "doc_id": "EXP-NOV-01",
+            "page": 1,
+            "location": "top",
+            "score": 0.3926
+          },
+          {
+            "receipt_id": "R13",
+            "doc_id": "EXP-NOV-02",
+            "page": 5,
+            "location": "top",
+            "score": 0.3926
+          },
+          {
+            "receipt_id": "R13",
+            "doc_id": "EXP-NOV-02",
+            "page": 5,
+            "location": "middle",
+            "score": 0.3926
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": false
+      },
+      "contextual": {
+        "top3": [
+          {
+            "receipt_id": "R13",
+            "doc_id": "EXP-NOV-02",
+            "page": 5,
+            "location": "middle",
+            "score": 0.3985
+          },
+          {
+            "receipt_id": "R13",
+            "doc_id": "EXP-NOV-02",
+            "page": 5,
+            "location": "top",
+            "score": 0.3631
+          },
+          {
+            "receipt_id": "R01",
+            "doc_id": "EXP-NOV-01",
+            "page": 1,
+            "location": "top",
+            "score": 0.3546
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": false
+      },
+      "own": {
+        "top3": [
+          {
+            "receipt_id": "R13",
+            "doc_id": "EXP-NOV-02",
+            "page": 5,
+            "location": "bottom",
+            "score": 1.5532
+          },
+          {
+            "receipt_id": "R01",
+            "doc_id": "EXP-NOV-01",
+            "page": 1,
+            "location": "bottom",
+            "score": 1.3466
+          },
+          {
+            "receipt_id": "R11",
+            "doc_id": "EXP-NOV-02",
+            "page": 3,
+            "location": "bottom",
+            "score": 0.1679
+          }
+        ],
+        "block_hit_at_1": true,
+        "block_hit_at_3": true
+      }
+    },
+    "V15": {
+      "query": "Total of the Reliance Digital bill dated 25 Nov",
+      "expected": [
+        "EXP-NOV-02",
+        3,
+        "bottom-right"
+      ],
+      "raw": {
+        "top3": [
+          {
+            "receipt_id": "R11",
+            "doc_id": "EXP-NOV-02",
+            "page": 3,
+            "location": "bottom",
+            "score": 0.3503
+          },
+          {
+            "receipt_id": "R15",
+            "doc_id": "EXP-NOV-02",
+            "page": 7,
+            "location": "bottom",
+            "score": 0.3503
+          },
+          {
+            "receipt_id": "R11",
+            "doc_id": "EXP-NOV-02",
+            "page": 3,
+            "location": "top",
+            "score": 0.3151
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": false
+      },
+      "contextual": {
+        "top3": [
+          {
+            "receipt_id": "R11",
+            "doc_id": "EXP-NOV-02",
+            "page": 3,
+            "location": "bottom",
+            "score": 0.4782
+          },
+          {
+            "receipt_id": "R11",
+            "doc_id": "EXP-NOV-02",
+            "page": 3,
+            "location": "top",
+            "score": 0.4434
+          },
+          {
+            "receipt_id": "R11",
+            "doc_id": "EXP-NOV-02",
+            "page": 3,
+            "location": "top-right",
+            "score": 0.411
+          }
+        ],
+        "block_hit_at_1": false,
+        "block_hit_at_3": false
+      },
+      "own": {
+        "top3": [
+          {
+            "receipt_id": "R11",
+            "doc_id": "EXP-NOV-02",
+            "page": 3,
+            "location": "bottom-right",
+            "score": 2.1452
+          },
+          {
+            "receipt_id": "R15",
+            "doc_id": "EXP-NOV-02",
+            "page": 7,
+            "location": "bottom-right",
+            "score": 1.5796
+          },
+          {
+            "receipt_id": "R19",
+            "doc_id": "EXP-NOV-03",
+            "page": 3,
+            "location": "bottom-right",
+            "score": 0.8496
+          }
+        ],
+        "block_hit_at_1": true,
+        "block_hit_at_3": true
+      }
+    },
+    "V16": {
+      "query": "Total of the Uber bill with a trip fare and three booking fees",
+      "expected": null,
+      "note": "the answer is in a rejected receipt",
+      "raw": {
+        "top3": [
+          {
+            "receipt_id": "R04",
+            "doc_id": "EXP-NOV-01",
+            "page": 4,
+            "location": "middle",
+            "score": 0.2942
+          },
+          {
+            "receipt_id": "R12",
+            "doc_id": "EXP-NOV-02",
+            "page": 4,
+            "location": "top-right",
+            "score": 0.1648
+          },
+          {
+            "receipt_id": "R04",
+            "doc_id": "EXP-NOV-01",
+            "page": 4,
+            "location": "top",
+            "score": 0.1469
+          }
+        ]
+      },
+      "contextual": {
+        "top3": [
+          {
+            "receipt_id": "R04",
+            "doc_id": "EXP-NOV-01",
+            "page": 4,
+            "location": "middle",
+            "score": 0.2436
+          },
+          {
+            "receipt_id": "R04",
+            "doc_id": "EXP-NOV-01",
+            "page": 4,
+            "location": "bottom-right",
+            "score": 0.1527
+          },
+          {
+            "receipt_id": "R04",
+            "doc_id": "EXP-NOV-01",
+            "page": 4,
+            "location": "top",
+            "score": 0.1283
+          }
+        ]
+      },
+      "own": {
+        "top3": [
+          {
+            "receipt_id": "R04",
+            "doc_id": "EXP-NOV-01",
+            "page": 4,
+            "location": "bottom-right",
+            "score": 0.7767
+          },
+          {
+            "receipt_id": "R12",
+            "doc_id": "EXP-NOV-02",
+            "page": 4,
+            "location": "bottom-right",
+            "score": 0.1549
+          },
+          {
+            "receipt_id": "R19",
+            "doc_id": "EXP-NOV-03",
+            "page": 3,
+            "location": "bottom-right",
+            "score": 0.1535
+          }
+        ]
+      }
+    },
+    "V17": {
+      "query": "WeWork meeting room booking on 15 Nov",
+      "expected": null,
+      "note": "the answer is in a rejected receipt",
+      "raw": {
+        "top3": [
+          {
+            "receipt_id": "R12",
+            "doc_id": "EXP-NOV-02",
+            "page": 4,
+            "location": "top",
+            "score": 0.1704
+          },
+          {
+            "receipt_id": "R04",
+            "doc_id": "EXP-NOV-01",
+            "page": 4,
+            "location": "middle",
+            "score": 0.1516
+          },
+          {
+            "receipt_id": "R12",
+            "doc_id": "EXP-NOV-02",
+            "page": 4,
+            "location": "bottom",
+            "score": 0.1516
+          }
+        ]
+      },
+      "contextual": {
+        "top3": [
+          {
+            "receipt_id": "R12",
+            "doc_id": "EXP-NOV-02",
+            "page": 4,
+            "location": "top",
+            "score": 0.2435
+          },
+          {
+            "receipt_id": "R12",
+            "doc_id": "EXP-NOV-02",
+            "page": 4,
+            "location": "bottom",
+            "score": 0.235
+          },
+          {
+            "receipt_id": "R12",
+            "doc_id": "EXP-NOV-02",
+            "page": 4,
+            "location": "middle",
+            "score": 0.1727
+          }
+        ]
+      },
+      "own": {
+        "top3": [
+          {
+            "receipt_id": "R12",
+            "doc_id": "EXP-NOV-02",
+            "page": 4,
+            "location": "middle",
+            "score": 0.9873
+          },
+          {
+            "receipt_id": "R19",
+            "doc_id": "EXP-NOV-03",
+            "page": 3,
+            "location": "middle",
+            "score": 0.7333
+          },
+          {
+            "receipt_id": "R23",
+            "doc_id": "EXP-NOV-03",
+            "page": 7,
+            "location": "middle",
+            "score": 0.5022
+          }
+        ]
+      }
+    }
+  },
+  "own_design": "Own design = page-level retrieval, then section routing.\n        1. normalise dates in the question;\n        2. score every PAGE by the SUM of the contextual cosines of all its blocks (evidence anywhere on the\n           page, e.g. the item words in the middle block, counts towards finding the right receipt);\n        3. for each of the k best pages return the block from the section the question asks about\n           (intent_location): GSTIN -> top, bill number/date -> top-right, total/GST -> bottom-right,\n           payment -> bottom, otherwise the line items (middle).",
+  "indexed_blocks": 100
+}

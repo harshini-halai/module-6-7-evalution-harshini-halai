@@ -1,0 +1,46 @@
+{
+  "threshold_bit_errors": 4,
+  "samples": {
+    "S1": {
+      "claims": "R01",
+      "bit_errors": 0,
+      "verdict": "present"
+    },
+    "S2": {
+      "claims": "R03",
+      "bit_errors": 43,
+      "verdict": "absent"
+    },
+    "S3": {
+      "claims": "R07",
+      "bit_errors": 32,
+      "verdict": "absent"
+    },
+    "S4": {
+      "claims": "R09",
+      "bit_errors": 23,
+      "verdict": "absent"
+    }
+  },
+  "r09": {
+    "image": "R09_EXP-NOV-02_p1.png",
+    "carrier_pixels_changed_by_embedding": 37,
+    "payload_zero_bits": 37,
+    "bit_errors_after": {
+      "png_roundtrip": 0,
+      "jpeg_q95": 37,
+      "jpeg_q75": 37,
+      "resize_50_percent_and_back": 37
+    },
+    "carrier_pixel_blue_values_before": [
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255
+    ]
+  }
+}

@@ -1,0 +1,693 @@
+{
+  "summary": {
+    "receipts": 24,
+    "decisions": {
+      "accepted": 15,
+      "human_review": 5,
+      "rejected": 4
+    },
+    "total_vlm_calls": 28,
+    "repairs_attempted": 8,
+    "repairs_succeeded": 6
+  },
+  "records": [
+    {
+      "receipt_id": "R01",
+      "file": "R01_EXP-NOV-01_p1.png",
+      "doc_id": "EXP-NOV-01",
+      "page": 1,
+      "provenance": "verified",
+      "decision": "accepted",
+      "reasons": [],
+      "vlm_calls": 1,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "schema_errors": [],
+      "extraction": {
+        "vendor": "Chai Point",
+        "date": "2026-11-21",
+        "currency": "INR",
+        "items": [
+          {
+            "desc": "Samosa",
+            "qty": 1,
+            "unit_price": 45.0
+          }
+        ],
+        "subtotal": 45.0,
+        "tax": 2.25,
+        "total": 47.25
+      }
+    },
+    {
+      "receipt_id": "R02",
+      "file": "R02_EXP-NOV-01_p2.png",
+      "doc_id": "EXP-NOV-01",
+      "page": 2,
+      "provenance": "verified",
+      "decision": "accepted",
+      "reasons": [],
+      "vlm_calls": 2,
+      "repair_attempted": true,
+      "repair_succeeded": true,
+      "schema_errors": [
+        "response is not valid JSON: Expecting value: line 1 column 1 (char 0)"
+      ],
+      "extraction": {
+        "vendor": "Blue Tokai Coffee",
+        "date": "2026-11-07",
+        "currency": "INR",
+        "items": [
+          {
+            "desc": "Cappuccino",
+            "qty": 3,
+            "unit_price": 240.0
+          },
+          {
+            "desc": "Cold brew",
+            "qty": 1,
+            "unit_price": 280.0
+          },
+          {
+            "desc": "Almond croissant",
+            "qty": 1,
+            "unit_price": 210.0
+          }
+        ],
+        "subtotal": 1210.0,
+        "tax": 60.5,
+        "total": 1270.5
+      }
+    },
+    {
+      "receipt_id": "R03",
+      "file": "R03_EXP-NOV-01_p3.png",
+      "doc_id": "EXP-NOV-01",
+      "page": 3,
+      "provenance": "verified",
+      "decision": "accepted",
+      "reasons": [],
+      "vlm_calls": 1,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "schema_errors": [],
+      "extraction": {
+        "vendor": "Croma",
+        "date": "2026-11-13",
+        "currency": "INR",
+        "items": [
+          {
+            "desc": "Wireless mouse",
+            "qty": 1,
+            "unit_price": 1299.0
+          },
+          {
+            "desc": "Laptop sleeve",
+            "qty": 2,
+            "unit_price": 999.0
+          }
+        ],
+        "subtotal": 3297.0,
+        "tax": 593.46,
+        "total": 3890.46
+      }
+    },
+    {
+      "receipt_id": "R04",
+      "file": "R04_EXP-NOV-01_p4.png",
+      "doc_id": "EXP-NOV-01",
+      "page": 4,
+      "provenance": "verified",
+      "decision": "accepted",
+      "reasons": [],
+      "vlm_calls": 2,
+      "repair_attempted": true,
+      "repair_succeeded": true,
+      "schema_errors": [
+        "total: expected number, got str"
+      ],
+      "extraction": {
+        "vendor": "Uber",
+        "date": "2026-11-24",
+        "currency": "INR",
+        "items": [
+          {
+            "desc": "Booking fee",
+            "qty": 1,
+            "unit_price": 18.0
+          }
+        ],
+        "subtotal": 18.0,
+        "tax": 0.9,
+        "total": 18.9
+      }
+    },
+    {
+      "receipt_id": "R05",
+      "file": "R05_EXP-NOV-01_p5.png",
+      "doc_id": "EXP-NOV-01",
+      "page": 5,
+      "provenance": "tampered",
+      "decision": "rejected",
+      "reasons": [
+        "tampered"
+      ],
+      "vlm_calls": 0,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "schema_errors": [],
+      "extraction": null
+    },
+    {
+      "receipt_id": "R06",
+      "file": "R06_EXP-NOV-01_p6.png",
+      "doc_id": "EXP-NOV-01",
+      "page": 6,
+      "provenance": "verified",
+      "decision": "human_review",
+      "reasons": [
+        "schema_invalid"
+      ],
+      "vlm_calls": 2,
+      "repair_attempted": true,
+      "repair_succeeded": false,
+      "schema_errors": [
+        "currency: required field is missing"
+      ],
+      "extraction": null,
+      "schema_errors_after_repair": [
+        "currency: required field is missing"
+      ]
+    },
+    {
+      "receipt_id": "R07",
+      "file": "R07_EXP-NOV-01_p7.png",
+      "doc_id": "EXP-NOV-01",
+      "page": 7,
+      "provenance": "verified",
+      "decision": "accepted",
+      "reasons": [],
+      "vlm_calls": 1,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "schema_errors": [],
+      "extraction": {
+        "vendor": "Decathlon",
+        "date": "2026-11-26",
+        "currency": "INR",
+        "items": [
+          {
+            "desc": "Running shoes",
+            "qty": 1,
+            "unit_price": 2999.0
+          },
+          {
+            "desc": "Water bottle",
+            "qty": 3,
+            "unit_price": 349.0
+          }
+        ],
+        "subtotal": 4046.0,
+        "tax": 485.52,
+        "total": 4531.52
+      }
+    },
+    {
+      "receipt_id": "R08",
+      "file": "R08_EXP-NOV-01_p8.png",
+      "doc_id": "EXP-NOV-01",
+      "page": 8,
+      "provenance": "verified",
+      "decision": "human_review",
+      "reasons": [
+        "total_mismatch"
+      ],
+      "vlm_calls": 1,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "schema_errors": [],
+      "extraction": {
+        "vendor": "Rameshwaram Cafe",
+        "date": "2026-11-13",
+        "currency": "INR",
+        "items": [
+          {
+            "desc": "Masala dosa",
+            "qty": 1,
+            "unit_price": 120.0
+          },
+          {
+            "desc": "Filter coffee",
+            "qty": 1,
+            "unit_price": 45.0
+          },
+          {
+            "desc": "Ghee podi idli",
+            "qty": 1,
+            "unit_price": 110.0
+          }
+        ],
+        "subtotal": 275.0,
+        "tax": 13.75,
+        "total": 378.75
+      }
+    },
+    {
+      "receipt_id": "R09",
+      "file": "R09_EXP-NOV-02_p1.png",
+      "doc_id": "EXP-NOV-02",
+      "page": 1,
+      "provenance": "verified",
+      "decision": "accepted",
+      "reasons": [],
+      "vlm_calls": 1,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "schema_errors": [],
+      "extraction": {
+        "vendor": "Taj Vivanta",
+        "date": "2026-11-24",
+        "currency": "INR",
+        "items": [
+          {
+            "desc": "Room night",
+            "qty": 1,
+            "unit_price": 7800.0
+          },
+          {
+            "desc": "Breakfast",
+            "qty": 3,
+            "unit_price": 950.0
+          }
+        ],
+        "subtotal": 10650.0,
+        "tax": 1917.0,
+        "total": 12567.0
+      }
+    },
+    {
+      "receipt_id": "R10",
+      "file": "R10_EXP-NOV-02_p2.png",
+      "doc_id": "EXP-NOV-02",
+      "page": 2,
+      "provenance": "verified",
+      "decision": "accepted",
+      "reasons": [],
+      "vlm_calls": 2,
+      "repair_attempted": true,
+      "repair_succeeded": true,
+      "schema_errors": [
+        "date: expected a real date in YYYY-MM-DD, got '04/11/2026'"
+      ],
+      "extraction": {
+        "vendor": "Ola",
+        "date": "2026-11-04",
+        "currency": "INR",
+        "items": [
+          {
+            "desc": "Toll",
+            "qty": 1,
+            "unit_price": 75.0
+          }
+        ],
+        "subtotal": 75.0,
+        "tax": 3.75,
+        "total": 78.75
+      }
+    },
+    {
+      "receipt_id": "R11",
+      "file": "R11_EXP-NOV-02_p3.png",
+      "doc_id": "EXP-NOV-02",
+      "page": 3,
+      "provenance": "unsigned",
+      "decision": "human_review",
+      "reasons": [
+        "no_provenance"
+      ],
+      "vlm_calls": 1,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "schema_errors": [],
+      "extraction": {
+        "vendor": "Reliance Digital",
+        "date": "2026-11-25",
+        "currency": "INR",
+        "items": [
+          {
+            "desc": "Power bank",
+            "qty": 1,
+            "unit_price": 1899.0
+          }
+        ],
+        "subtotal": 1899.0,
+        "tax": 341.82,
+        "total": 2240.82
+      }
+    },
+    {
+      "receipt_id": "R12",
+      "file": "R12_EXP-NOV-02_p4.png",
+      "doc_id": "EXP-NOV-02",
+      "page": 4,
+      "provenance": "verified",
+      "decision": "human_review",
+      "reasons": [
+        "items_mismatch"
+      ],
+      "vlm_calls": 1,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "schema_errors": [],
+      "extraction": {
+        "vendor": "WeWork",
+        "date": "2026-11-14",
+        "currency": "INR",
+        "items": [
+          {
+            "desc": "Day pass",
+            "qty": 2,
+            "unit_price": 1200.0
+          }
+        ],
+        "subtotal": 1200.0,
+        "tax": 216.0,
+        "total": 1416.0
+      }
+    },
+    {
+      "receipt_id": "R13",
+      "file": "R13_EXP-NOV-02_p5.png",
+      "doc_id": "EXP-NOV-02",
+      "page": 5,
+      "provenance": "verified",
+      "decision": "accepted",
+      "reasons": [],
+      "vlm_calls": 1,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "schema_errors": [],
+      "extraction": {
+        "vendor": "Chai Point",
+        "date": "2026-11-20",
+        "currency": "INR",
+        "items": [
+          {
+            "desc": "Masala chai",
+            "qty": 2,
+            "unit_price": 60.0
+          }
+        ],
+        "subtotal": 120.0,
+        "tax": 6.0,
+        "total": 126.0
+      }
+    },
+    {
+      "receipt_id": "R14",
+      "file": "R14_EXP-NOV-02_p6.png",
+      "doc_id": "EXP-NOV-02",
+      "page": 6,
+      "provenance": "verified",
+      "decision": "accepted",
+      "reasons": [],
+      "vlm_calls": 2,
+      "repair_attempted": true,
+      "repair_succeeded": true,
+      "schema_errors": [
+        "items[0].qty: 0 is below the minimum 1"
+      ],
+      "extraction": {
+        "vendor": "FabIndia",
+        "date": "2026-11-27",
+        "currency": "INR",
+        "items": [
+          {
+            "desc": "Silk stole",
+            "qty": 1,
+            "unit_price": 1450.0
+          },
+          {
+            "desc": "Cotton kurta",
+            "qty": 1,
+            "unit_price": 1890.0
+          }
+        ],
+        "subtotal": 3340.0,
+        "tax": 400.8,
+        "total": 3740.8
+      }
+    },
+    {
+      "receipt_id": "R15",
+      "file": "R15_EXP-NOV-02_p7.png",
+      "doc_id": "EXP-NOV-02",
+      "page": 7,
+      "provenance": "verified",
+      "decision": "accepted",
+      "reasons": [],
+      "vlm_calls": 1,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "schema_errors": [],
+      "extraction": {
+        "vendor": "Reliance Digital",
+        "date": "2026-11-27",
+        "currency": "INR",
+        "items": [
+          {
+            "desc": "Power bank",
+            "qty": 1,
+            "unit_price": 1899.0
+          },
+          {
+            "desc": "HDMI cable",
+            "qty": 2,
+            "unit_price": 549.0
+          }
+        ],
+        "subtotal": 2997.0,
+        "tax": 539.46,
+        "total": 3536.46
+      }
+    },
+    {
+      "receipt_id": "R16",
+      "file": "R16_EXP-NOV-02_p8.png",
+      "doc_id": "EXP-NOV-02",
+      "page": 8,
+      "provenance": "bad_signature",
+      "decision": "rejected",
+      "reasons": [
+        "bad_signature"
+      ],
+      "vlm_calls": 0,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "schema_errors": [],
+      "extraction": null
+    },
+    {
+      "receipt_id": "R17",
+      "file": "R17_EXP-NOV-03_p1.png",
+      "doc_id": "EXP-NOV-03",
+      "page": 1,
+      "provenance": "verified",
+      "decision": "accepted",
+      "reasons": [],
+      "vlm_calls": 1,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "schema_errors": [],
+      "extraction": {
+        "vendor": "Taj Vivanta",
+        "date": "2026-11-27",
+        "currency": "INR",
+        "items": [
+          {
+            "desc": "Room night",
+            "qty": 1,
+            "unit_price": 7800.0
+          },
+          {
+            "desc": "Breakfast",
+            "qty": 1,
+            "unit_price": 950.0
+          }
+        ],
+        "subtotal": 8750.0,
+        "tax": 1575.0,
+        "total": 10325.0
+      }
+    },
+    {
+      "receipt_id": "R18",
+      "file": "R18_EXP-NOV-03_p2.png",
+      "doc_id": "EXP-NOV-03",
+      "page": 2,
+      "provenance": "verified",
+      "decision": "human_review",
+      "reasons": [
+        "schema_invalid"
+      ],
+      "vlm_calls": 2,
+      "repair_attempted": true,
+      "repair_succeeded": false,
+      "schema_errors": [
+        "response is not valid JSON: Unterminated string starting at: line 1 column 116 (char 115)"
+      ],
+      "extraction": null,
+      "schema_errors_after_repair": [
+        "response is not valid JSON: Unterminated string starting at: line 1 column 139 (char 138)"
+      ]
+    },
+    {
+      "receipt_id": "R19",
+      "file": "R19_EXP-NOV-03_p3.png",
+      "doc_id": "EXP-NOV-03",
+      "page": 3,
+      "provenance": "verified",
+      "decision": "accepted",
+      "reasons": [],
+      "vlm_calls": 1,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "schema_errors": [],
+      "extraction": {
+        "vendor": "Decathlon",
+        "date": "2026-11-11",
+        "currency": "INR",
+        "items": [
+          {
+            "desc": "Running shoes",
+            "qty": 1,
+            "unit_price": 2999.0
+          }
+        ],
+        "subtotal": 2999.0,
+        "tax": 359.88,
+        "total": 3358.88
+      }
+    },
+    {
+      "receipt_id": "R20",
+      "file": "R20_EXP-NOV-03_p4.png",
+      "doc_id": "EXP-NOV-03",
+      "page": 4,
+      "provenance": "bad_signature",
+      "decision": "rejected",
+      "reasons": [
+        "bad_signature"
+      ],
+      "vlm_calls": 0,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "schema_errors": [],
+      "extraction": null
+    },
+    {
+      "receipt_id": "R21",
+      "file": "R21_EXP-NOV-03_p5.png",
+      "doc_id": "EXP-NOV-03",
+      "page": 5,
+      "provenance": "verified",
+      "decision": "accepted",
+      "reasons": [],
+      "vlm_calls": 2,
+      "repair_attempted": true,
+      "repair_succeeded": true,
+      "schema_errors": [
+        "tax: -17.5 is below the minimum 0"
+      ],
+      "extraction": {
+        "vendor": "IndiGo",
+        "date": "2026-11-18",
+        "currency": "INR",
+        "items": [
+          {
+            "desc": "Seat 12C",
+            "qty": 1,
+            "unit_price": 350.0
+          }
+        ],
+        "subtotal": 350.0,
+        "tax": 17.5,
+        "total": 367.5
+      }
+    },
+    {
+      "receipt_id": "R22",
+      "file": "R22_EXP-NOV-03_p6.png",
+      "doc_id": "EXP-NOV-03",
+      "page": 6,
+      "provenance": "tampered",
+      "decision": "rejected",
+      "reasons": [
+        "tampered"
+      ],
+      "vlm_calls": 0,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "schema_errors": [],
+      "extraction": null
+    },
+    {
+      "receipt_id": "R23",
+      "file": "R23_EXP-NOV-03_p7.png",
+      "doc_id": "EXP-NOV-03",
+      "page": 7,
+      "provenance": "verified",
+      "decision": "accepted",
+      "reasons": [],
+      "vlm_calls": 2,
+      "repair_attempted": true,
+      "repair_succeeded": true,
+      "schema_errors": [
+        "currency: must be one of ['INR', 'USD', 'EUR', 'GBP'], got 'Rs'"
+      ],
+      "extraction": {
+        "vendor": "Croma",
+        "date": "2026-11-09",
+        "currency": "INR",
+        "items": [
+          {
+            "desc": "USB-C cable",
+            "qty": 2,
+            "unit_price": 799.0
+          }
+        ],
+        "subtotal": 1598.0,
+        "tax": 287.64,
+        "total": 1885.64
+      }
+    },
+    {
+      "receipt_id": "R24",
+      "file": "R24_EXP-NOV-03_p8.png",
+      "doc_id": "EXP-NOV-03",
+      "page": 8,
+      "provenance": "verified",
+      "decision": "accepted",
+      "reasons": [],
+      "vlm_calls": 1,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "schema_errors": [],
+      "extraction": {
+        "vendor": "Rameshwaram Cafe",
+        "date": "2026-11-03",
+        "currency": "INR",
+        "items": [
+          {
+            "desc": "Ghee podi idli",
+            "qty": 1,
+            "unit_price": 110.0
+          }
+        ],
+        "subtotal": 110.0,
+        "tax": 5.5,
+        "total": 115.5
+      }
+    }
+  ]
+}
