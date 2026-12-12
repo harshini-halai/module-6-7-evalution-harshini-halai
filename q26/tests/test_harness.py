@@ -224,3 +224,20 @@ def test_integration_outputs_exist_and_cost_has_total(full_run):
     assert rows[0].split(",")[0] == "task_id" and rows[-1].startswith("TOTAL") and len(rows) == 16
     kinds = {s["kind"] for s in tracer.spans}
     assert kinds == {"task", "attempt", "llm", "tool", "guard"}
+
+def test_integration_critic_feedback_is_passed_to_the_next_attempt(full_run):
+    # The real MockLLM only improves when the previous critique is passed back, so these
+    # statuses break if feedback is dropped (T02 and T14 would become best_effort).
+    results, _, _, _ = full_run
+    assert results["T02"]["status"] == "accepted" and results["T02"]["attempts_used"] == 2
+    assert results["T14"]["status"] == "accepted" and results["T14"]["attempts_used"] == 3
+    assert results["T06"]["status"] == "best_effort" and results["T06"]["final_attempt"] == 2
+    assert results["T11"]["status"] == "budget_exceeded" and results["T11"]["tokens"]["total"] == 4537
+
+
+def test_integration_retry_waits_on_real_scenarios(full_run):
+    results, _, _, _ = full_run
+    assert results["T03"]["sleeps"] == [3.0, 2.0, 5.0]
+    assert results["T04"]["sleeps"] == [1.0, 2.0, 4.0, 8.0]
+    assert results["T04"]["tool_errors"] == [{"tool": "search_flights", "error": "tool_failed"}]
+    assert results["T05"]["tool_errors"] == [{"tool": "search_flights", "error": "schema_drift"}]
